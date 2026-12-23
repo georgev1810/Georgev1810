@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Game Review</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <h1>Chess Game Review</h1>
+  <form id="user-form">
+    <label for="username">chess.com username</label>
+    <input id="username" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <button class="primary">Get my games</button>
+  </form>
+</header>
+<main>
+  <section id="picker">
+    <p id="status" role="status"></p>
+    <div id="games"></div>
+    <button id="older" hidden>Load older games</button>
+    <details id="paste">
+      <summary>Paste a game (PGN) instead</summary>
+      <form id="pgn-form">
+        <label for="pgn">On chess.com, open a finished game, then Share → PGN, and copy the text here.</label>
+        <textarea id="pgn" rows="6" required></textarea>
+        <button class="primary">Review this game</button>
+        <button type="button" id="sample">Try a sample game</button>
+      </form>
+    </details>
+  </section>
+  <section id="review" hidden>
+    <div id="review-bar">
+      <button id="back">← All games</button>
+      <label>Analysis <select id="depth">
+        <option value="12">Fast</option>
+        <option value="16" selected>Standard</option>
+        <option value="20">Deep (slow)</option>
+      </select></label>
+      <span id="progress" role="status"></span>
+    </div>
+    <div id="layout">
+      <div id="board-col">
+        <div class="player" id="top-player"></div>
+        <div id="board-row">
+          <div id="eval-bar"><div id="eval-fill"></div><span id="eval-text"></span></div>
+          <div id="board-wrap"><div id="board"></div><svg id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
+        </div>
+        <div class="player" id="bottom-player"></div>
+        <div id="controls">
+          <button id="first" aria-label="First move">⏮</button>
+          <button id="prev" aria-label="Previous move">◀</button>
+          <button id="next" aria-label="Next move">▶</button>
+          <button id="last" aria-label="Last move">⏭</button>
+          <button id="flip">Flip</button>
+          <button id="next-mistake" class="primary">Next mistake</button>
+        </div>
+      </div>
+      <div id="side-col">
+        <div id="coach" aria-live="polite"></div>
+        <div id="graph" title="Who is winning, move by move. Click to jump."></div>
+        <div id="summary"></div>
+        <div id="moves"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Analysis by <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> (GPLv3), running entirely in your browser. Not affiliated with chess.com.</footer>
+<script>const { Chess } = (() => { const exports = {}; /*CHESSJS*/
+return exports; })();</script>
+<script>/*ENGINE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
