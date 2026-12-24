@@ -15,6 +15,12 @@ You can also paste a game's PGN instead of using a username.
 Games come from chess.com's public API, so no password is needed. The Stockfish engine runs
 in your browser.
 
+## On an Android phone
+
+Download [`android/chess-review.apk`](android/chess-review.apk) on the phone, open it, and allow the
+install when Android asks. It needs Android 10 or later. Loading games needs the internet; analysis
+runs on the phone.
+
 ## How moves are graded
 
 Each move is graded by how much it lowers your winning chances:
@@ -33,6 +39,7 @@ chess.com's exact formulas are private, so labels and accuracy will not match it
 ## Change it
 
 Edit the files in `src/`, then run `python3 build.py` to rebuild `index.html`.
+To rebuild the Android app after that, see `android/build.sh`.
 
 ## Licences
 

@@ -64,4 +64,20 @@ details { margin-top: 20px; } summary { cursor: pointer; }
 #moves span.no { color: var(--muted); font-size: .85rem; }
 #moves button { border: 0; background: none; text-align: left; padding: 3px 7px; display: flex; gap: 6px; align-items: center; }
 #moves button.current { background: light-dark(#dfe9dc, #3d4a3a); }
-@media (max-width: 760px) { #layout { grid-template-columns: minmax(0, 1fr); } .game { grid-template-columns: 3rem 1fr; } .game small:last-child { grid-column: 2; } }
+button, select, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 760px) {
+  #layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .game { grid-template-columns: 3rem 1fr; } .game small:last-child { grid-column: 2; }
+  header, main, footer { padding: 10px; }
+  button, input, select { min-height: 44px; } .sq { min-height: 0; }
+  #user-form { width: 100%; } #user-form label { width: 100%; } #username { flex: 1; min-width: 0; }
+  summary { padding: 10px 0; }
+  .line button { min-width: 44px; } #moves button { min-height: 40px; }
+  /* While reviewing, the board leads and the controls stay under the thumb. */
+  .reviewing header { display: none; }
+  .reviewing main { padding-bottom: 76px; }
+  .reviewing footer { padding-bottom: 76px; }
+  .player { padding: 3px 0 3px 32px; }
+  #controls { position: fixed; inset: auto 0 0; z-index: 5; margin: 0; padding: 8px 10px; flex-wrap: nowrap; background: var(--bg); border-top: 1px solid var(--line); }
+  #controls button { flex: 1 1 0; min-width: 0; padding: 7px 2px; white-space: nowrap; } #controls #next-mistake { flex: 2.4 1 0; margin: 0; white-space: normal; font-size: .9rem; line-height: 1.15; }
+}

@@ -224,6 +224,10 @@ function openGame(pgn) {
   $('status').textContent = '';
   $('picker').hidden = true;
   $('review').hidden = false;
+  document.body.classList.add('reviewing');
+  // Lets the phone's Back button or gesture return to the list of games.
+  history.pushState({ review: true }, '');
+  scrollTo(0, 0);
   buildMoveList();
   render();
   analyse();
@@ -512,7 +516,7 @@ function drawMoveMarks() {
 // ---------- Wiring ----------
 $('user-form').onsubmit = e => {
   e.preventDefault();
-  closeReview();
+  if (S.game) history.back();
   loadPlayer($('username').value.trim());
 };
 $('older').onclick = loadOlder;
@@ -529,8 +533,14 @@ function closeReview() {
   exploreEngine?.stop();
   $('review').hidden = true;
   $('picker').hidden = false;
+  document.body.classList.remove('reviewing');
 }
-$('back').onclick = closeReview;
+$('back').onclick = () => history.back();
+addEventListener('popstate', e => {
+  // Forward would land on a game that is no longer loaded, so only Back does anything.
+  if (S.game && !e.state?.review) closeReview();
+});
+if (history.state?.review) history.replaceState(null, '');
 $('depth').onchange = () => { store.set('chess-review-depth', $('depth').value); analyse(); };
 $('first').onclick = () => go(0);
 $('prev').onclick = () => step(-1);
