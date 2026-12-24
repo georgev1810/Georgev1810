@@ -11,6 +11,10 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Collections;
 
 /** Shows the bundled index.html full screen. */
 public class MainActivity extends Activity {
@@ -18,6 +22,8 @@ public class MainActivity extends Activity {
     // the page a normal origin, so its engine workers and saved settings work.
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/index.html";
+
+    private static final String API_HOST = "api.chess.com";
 
     private WebView web;
 
@@ -50,6 +56,7 @@ public class MainActivity extends Activity {
     private class PageClient extends WebViewClient {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            if (API_HOST.equals(request.getUrl().getHost())) return fetchGames(request.getUrl().toString());
             if (!HOST.equals(request.getUrl().getHost())) return null;
             if ("/index.html".equals(request.getUrl().getPath())) {
                 try {
@@ -60,6 +67,25 @@ public class MainActivity extends Activity {
             }
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null,
                     new ByteArrayInputStream(new byte[0]));
+        }
+
+        // chess.com can answer browser-like requests with a "verify you are human" page,
+        // which breaks loading games. So the app asks for them itself, under its own name.
+        // Android calls this on a background thread.
+        private WebResourceResponse fetchGames(String url) {
+            try {
+                HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+                connection.setRequestProperty("User-Agent", "ChessGameReview/1.1 (Android)");
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(30000);
+                int status = connection.getResponseCode();
+                InputStream body = status < 400 ? connection.getInputStream() : connection.getErrorStream();
+                if (body == null) body = new ByteArrayInputStream(new byte[0]);
+                return new WebResourceResponse("application/json", "utf-8", status, "chess.com",
+                        Collections.singletonMap("Access-Control-Allow-Origin", "*"), body);
+            } catch (IOException e) {
+                return null; // Let the page try, and show its own message if that fails too.
+            }
         }
 
         @Override
