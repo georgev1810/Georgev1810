@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Medicine Reminder</string>
+    <string name="channel_name">Medicine reminders</string>
+    <string name="time_to_take">Time to take %1$s</string>
+    <string name="due_at">Due at %1$s</string>
+    <string name="snoozed_until">Snoozed until %1$s</string>
+    <string name="taken">Taken</string>
+    <string name="snooze">Snooze 15 min</string>
+    <string name="add_medicine">Add medicine</string>
+    <string name="edit_medicine">Edit medicine</string>
+    <string name="name_hint">Medicine name</string>
+    <string name="note_hint">Dose, e.g. 1 tablet (optional)</string>
+    <string name="name_required">Enter a name</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="empty">No medicines yet.\nAdd one and you\'ll be reminded every day at the time you choose.</string>
+    <string name="notifications_off">Notifications are off, so you won\'t be reminded. Tap to turn them on.</string>
+</resources>
